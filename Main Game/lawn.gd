@@ -12,6 +12,7 @@ const TILE_COORDS := Vector2i(0, 1)
 var occupied: Dictionary = {}  # Vector2i(col, row) -> true
 
 func _ready() -> void:
+	add_to_group("lawn")
 	generate_lawn()
 
 func generate_lawn() -> void:

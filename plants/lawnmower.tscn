@@ -7,7 +7,7 @@
 size = Vector2(173.25, 95.25)
 
 [node name="Lawnmower" type="Area2D" unique_id=441025442]
-collision_layer = 2
+collision_layer = 16
 collision_mask = 2
 script = ExtResource("1_jinmx")
 
