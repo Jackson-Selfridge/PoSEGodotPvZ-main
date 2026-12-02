@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://dwnubeuebm2ke"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_feufa"]
+load_path = "res://.godot/imported/lawnmower.png-1b4743b68f150d2b1ff586da84342f2f.ctex"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_opg7a"]
+size = Vector2(33, 26)
+
+[node name="LawnMower" type="Area2D" unique_id=1764542234]
+scale = Vector2(4, 4)
+collision_layer = 16
+collision_mask = 2
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=26042886]
+position = Vector2(0, 2.9399996)
+scale = Vector2(1, 0.81624997)
+texture = SubResource("CompressedTexture2D_feufa")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2038392153]
+position = Vector2(-0.5, 3)
+shape = SubResource("RectangleShape2D_opg7a")
