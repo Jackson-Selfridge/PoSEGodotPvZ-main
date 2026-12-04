@@ -9,6 +9,8 @@ var zombie_scene = preload("res://zombies/zombie.tscn")
 @export var initial_spawn_interval: float = 3.0
 @export var initial_zombie_health: float = 100.0
 @export var initial_spawn_delay:float=12.0
+@export var cone_zombie_scene:PackedScene
+@export var bucket_zombie_scene:PackedScene 
 
 var spawn_x: float = 1350.0
 var lane_positions = [64.0, 192.0, 320.0, 448.0, 576.0]
@@ -58,12 +60,38 @@ func spawn_zombie():
 	if zombies_to_spawn <= 0:
 		return
 
-	var zombie = zombie_scene.instantiate()
+	var zombie
+	
+	#Decide which type of zombie to spawn:
+	var cone_chance=0.25
+	var bucket_chance=1.0
 
-	var random_lane = randi_range(0, lane_positions.size() - 1)
-	zombie.position = Vector2(spawn_x, lane_positions[random_lane])
+	if wave_number>= 3:
+		cone_chance=0.35
+		bucket_chance=0.20
 
-	zombie.max_health = initial_zombie_health + (wave_number - 1) * 25
+	if wave_number>=5:
+		cone_chance= 0.55
+		bucket_chance=0.35
+
+	if wave_number>=8:
+		cone_chance=0.70
+	if wave_number>=10:
+		bucket_chance=0.50
+	var random_value=randf()
+	if bucket_zombie_scene!=null and random_value<bucket_chance:
+		zombie=bucket_zombie_scene.instantiate()
+
+	if cone_zombie_scene!=null and randf()<cone_chance:
+		zombie=cone_zombie_scene.instantiate()
+	else:
+		zombie= zombie_scene.instantiate()
+	#Select a randon lane
+	var random_lane= randi_range(0, lane_positions.size() - 1)
+	zombie.position =Vector2(spawn_x, lane_positions[random_lane])
+	
+	#Increase health and speed in each wave
+	zombie.max_health = (initial_zombie_health + (wave_number - 1) * 25)*zombie.health_multiplier
 	zombie.move_speed=30.0+(wave_number-1)*5.0
 
 	zombie.died.connect(_on_zombie_died)

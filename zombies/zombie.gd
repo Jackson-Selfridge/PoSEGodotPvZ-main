@@ -5,6 +5,7 @@ signal died
 @export var move_speed: float = 30.0
 @export var max_health: float = 100.0
 @export var attack_damage:float=25.0
+@export var health_multiplier:float=1.0
 
 var current_health: float
 var is_dead: bool = false

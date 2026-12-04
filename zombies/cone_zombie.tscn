@@ -1,0 +1,50 @@
+[gd_scene format=3 uid="uid://hgsrpubbu5vb"]
+
+[ext_resource type="Script" uid="uid://cdn6somojx7f3" path="res://zombies/zombie.gd" id="1_yc7ne"]
+[ext_resource type="Texture2D" uid="uid://cx548k0ult4by" path="res://Art and Stuff/conezombie.png" id="2_yc7ne"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_uj04i"]
+size = Vector2(64, 131)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_p5viw"]
+size = Vector2(30, 60)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jc63w"]
+size = Vector2(50, 60)
+
+[node name="ConeZombie" type="CharacterBody2D" unique_id=761601910]
+collision_layer = 2
+script = ExtResource("1_yc7ne")
+max_health = 200.0
+health_multiplier = 2.0
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1886647977]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_yc7ne")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=703540595]
+position = Vector2(0, 3.5)
+shape = SubResource("RectangleShape2D_uj04i")
+
+[node name="AttackArea" type="Area2D" parent="." unique_id=1130335254]
+collision_layer = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AttackArea" unique_id=664408110]
+position = Vector2(-35, 0)
+shape = SubResource("RectangleShape2D_p5viw")
+
+[node name="AttackTimer" type="Timer" parent="." unique_id=198991000]
+one_shot = true
+
+[node name="HitBox" type="Area2D" parent="." unique_id=1368520747]
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HitBox" unique_id=1685910481]
+shape = SubResource("RectangleShape2D_jc63w")
+
+[connection signal="area_entered" from="AttackArea" to="." method="_on_attack_area_area_entered"]
+[connection signal="area_exited" from="AttackArea" to="." method="_on_attack_area_area_exited"]
+[connection signal="body_entered" from="AttackArea" to="." method="_on_attack_area_body_entered"]
+[connection signal="body_exited" from="AttackArea" to="." method="_on_attack_area_body_exited"]
+[connection signal="timeout" from="AttackTimer" to="." method="_on_attack_timer_timeout"]
