@@ -64,9 +64,9 @@ func spawn_zombie():
 	
 	#Decide which type of zombie to spawn:
 	var cone_chance=0.25
-	var bucket_chance=1.0
+	var bucket_chance=0.10
 
-	if wave_number>= 3:
+	if wave_number>= 2:
 		cone_chance=0.35
 		bucket_chance=0.20
 
@@ -82,7 +82,7 @@ func spawn_zombie():
 	if bucket_zombie_scene!=null and random_value<bucket_chance:
 		zombie=bucket_zombie_scene.instantiate()
 
-	if cone_zombie_scene!=null and randf()<cone_chance:
+	elif cone_zombie_scene!=null and randf()<cone_chance:
 		zombie=cone_zombie_scene.instantiate()
 	else:
 		zombie= zombie_scene.instantiate()

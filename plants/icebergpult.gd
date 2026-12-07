@@ -1,5 +1,7 @@
 extends Node2D
 
+signal died
+
 @export var projectile_scene: PackedScene
 @export var shoot_interval := 4  # peashooter is 1.5; real PvZ cabbage-pult is ~3.0
 @export var max_health:float=100.0
@@ -84,4 +86,8 @@ func take_damage(amount:float)->void:
 	
 func die()->void:
 	print("Iceberg has been destroyed")
+	is_placed=false
+	shoot_timer.stop()
+	sight.monitoring=false
+	died.emit()
 	queue_free()
