@@ -6,6 +6,9 @@ signal died
 @export var max_health: float = 100.0
 @export var attack_damage:float=25.0
 @export var health_multiplier:float=1.0
+@export var broken_armor_texture: Texture2D 
+
+var armor_broken := false
 
 var current_health: float
 var is_dead: bool = false
@@ -60,10 +63,16 @@ func take_damage(amount: float):
 
 	current_health -= amount
 	print("Zombie health: ", current_health)
+	if not armor_broken and broken_armor_texture != null and current_health <= 100:
+		_break_armor()
 
 	if current_health <= 0:
 		die()
 
+func _break_armor() -> void:
+	armor_broken = true
+	$Sprite2D.texture = broken_armor_texture
+	Sfx.play("armor_break", 0.1)
 
 func die():
 	if is_dead:
@@ -115,3 +124,4 @@ func _on_attack_timer_timeout():
 		$AttackTimer.start()
 	else:
 		$AttackTimer.stop()
+		

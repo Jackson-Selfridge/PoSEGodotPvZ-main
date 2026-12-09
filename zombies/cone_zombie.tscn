@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://hgsrpubbu5vb"]
 
 [ext_resource type="Script" uid="uid://cdn6somojx7f3" path="res://zombies/zombie.gd" id="1_yc7ne"]
+[ext_resource type="Texture2D" uid="uid://c680nwbadjvo8" path="res://Art and Stuff/basiczombie.png" id="2_vyt83"]
 [ext_resource type="Texture2D" uid="uid://cx548k0ult4by" path="res://Art and Stuff/conezombie.png" id="2_yc7ne"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_uj04i"]
@@ -17,6 +18,7 @@ collision_layer = 2
 script = ExtResource("1_yc7ne")
 max_health = 200.0
 health_multiplier = 2.0
+broken_armor_texture = ExtResource("2_vyt83")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1886647977]
 scale = Vector2(0.5, 0.5)
