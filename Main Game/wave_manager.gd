@@ -65,7 +65,7 @@ func spawn_zombie():
 	
 	#Decide which type of zombie to spawn:
 	var cone_chance=0.25
-	var bucket_chance=0.10
+	var bucket_chance=0.0
 
 	if wave_number>= 2:
 		cone_chance=0.35
