@@ -44,10 +44,13 @@ func apply_slow(multiplier: float, duration: float)->void:
 		return
 
 	move_speed=original_move_speed * multiplier
+	modulate = Color(0.55, 0.75, 1.0)
 	slow_timer.start(duration)
+	Sfx.play("slow", 0.1)
 	print("Zombie slowed down!New speed: ", move_speed)
 
 func _on_slow_timer_timeout()->void:
+	modulate = Color.WHITE
 	move_speed=original_move_speed
 	print("Zombie speed restored!")
 
@@ -108,6 +111,7 @@ func _on_attack_timer_timeout():
 		return
 	if current_target.has_method("take_damage"):
 		current_target.take_damage(attack_damage)
+		Sfx.play("eat", 0.15, -6.0)
 		$AttackTimer.start()
 	else:
 		$AttackTimer.stop()

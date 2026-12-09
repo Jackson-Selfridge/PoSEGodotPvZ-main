@@ -55,6 +55,7 @@ func _on_peashooter_button_pressed()->void:
 		return
 	selected_plant_cost=PEASHOOTER_COST
 	selected_plant_type="peashooter"
+	Sfx.play("packet", 0.1)
 	start_plant_preview(peashooter_scene)
 	
 func _on_sunflower_button_pressed()->void:
@@ -62,6 +63,7 @@ func _on_sunflower_button_pressed()->void:
 		return
 	selected_plant_cost=SUNFLOWER_COST
 	selected_plant_type="sunflower"
+	Sfx.play("packet", 0.1)
 	start_plant_preview(sunflower_scene)
 
 func _on_icebergpult_button_pressed()->void:
@@ -69,6 +71,7 @@ func _on_icebergpult_button_pressed()->void:
 		return
 	selected_plant_cost = ICEBERGPULT_COST
 	selected_plant_type="icebergpult"
+	Sfx.play("packet", 0.1)
 	start_plant_preview(icebergpult_scene)
 
 func _on_walnut_button_pressed()->void:
@@ -76,6 +79,7 @@ func _on_walnut_button_pressed()->void:
 		return
 	selected_plant_cost=WALNUT_COST
 	selected_plant_type="walnut"
+	Sfx.play("packet", 0.1)
 	start_plant_preview(walnut_scene)
 
 func _process(delta: float) -> void:

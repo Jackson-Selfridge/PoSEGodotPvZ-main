@@ -12,6 +12,8 @@ func _on_body_entered(body: Node2D):
 
 	if body.is_in_group("zombies"):
 		game_over_triggered = true
+		Sfx.play("no", 0.1)
+		Sfx.play("gameover", 0.1)
 
 		print("GAME OVER! A zombie reached the house.")
 

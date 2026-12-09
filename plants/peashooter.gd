@@ -32,6 +32,7 @@ func setup(cell: Vector2i, lawn: Lawn) -> void:
 	# Plant origin is the tile center, so shift the box to start at this tile's left edge
 	col_shape.position = Vector2(width / 2.0 - tile_size.x / 2.0, 0)
 	is_placed=true
+	Sfx.play("place", 0.1)
 	add_to_group("plants")
 	sight.monitoring=true
 	shoot_timer.start()
@@ -58,5 +59,5 @@ func take_damage(amount:float)-> void:
 		die()
 
 func die() -> void:
-	print("Peashooter destroyed!")
+	Sfx.play("gulp", 0.1)
 	queue_free()

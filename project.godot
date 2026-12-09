@@ -18,6 +18,7 @@ config/icon="res://Art and Stuff/icon.svg"
 [autoload]
 
 SunBank="*uid://du8awhljh77hr"
+Sfx="*uid://p7uj5dyy8bk3"
 
 [display]
 

@@ -17,6 +17,7 @@ func _ready() -> void:
 func setup(plant_cell: Vector2i, plant_lawn: Lawn) -> void:
 	cell = plant_cell
 	lawn = plant_lawn
+	Sfx.play("place", 0.1)
 	add_to_group("plants")
 
 func take_damage(amount: int) -> void:
@@ -35,5 +36,6 @@ func _on_damaged() -> void:
 
 func _die() -> void:
 	_dead = true
+	Sfx.play("gulp", 0.1)
 	died.emit()
 	queue_free()

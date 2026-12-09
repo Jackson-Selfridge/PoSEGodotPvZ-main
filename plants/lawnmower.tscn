@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bprjs7k2ks5tf"]
 
 [ext_resource type="Texture2D" uid="uid://nd12ily0vc55" path="res://Art and Stuff/lawnmower.png" id="1_2x4l4"]
-[ext_resource type="Script" uid="uid://bx4d3uq244rj8" path="res://plants/lawnmower.gd" id="1_jinmx"]
+[ext_resource type="Script" uid="uid://c1y4t821epa14" path="res://plants/lawnmower.gd" id="1_jinmx"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_wsnoc"]
 size = Vector2(173.25, 95.25)

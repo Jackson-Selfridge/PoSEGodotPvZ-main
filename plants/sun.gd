@@ -49,4 +49,5 @@ func _collect() -> void:
 	_collected = true
 	collected.emit(value)
 	SunBank.add(value)
+	Sfx.play("sun")
 	queue_free()
