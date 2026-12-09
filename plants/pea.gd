@@ -15,4 +15,5 @@ func _on_area_entered(area: Area2D) -> void:
 		var zombie := area.get_parent()
 		if zombie.is_in_group("zombies") and zombie.has_method("take_damage"):
 			zombie.take_damage(damage)
+			Sfx.play("hit", 0.1)
 			queue_free()

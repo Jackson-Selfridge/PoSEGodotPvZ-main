@@ -22,7 +22,7 @@
 [ext_resource type="Texture2D" uid="uid://c6eb1bg8ugroi" path="res://Art and Stuff/walnut.png" id="13_nxmfc"]
 [ext_resource type="Script" uid="uid://ck1iqv1sddbpu" path="res://Main Game/sun_sky_spawner.gd" id="17_o6grl"]
 [ext_resource type="PackedScene" uid="uid://x5otwexajhin" path="res://plants/sun.tscn" id="18_euisn"]
-[ext_resource type="Script" uid="uid://dj2yoy7mvogf7" path="res://Main Game/lawn_mower_spawner.gd" id="21_opg7a"]
+[ext_resource type="Script" uid="uid://c1vcf3t6vt5tm" path="res://Main Game/lawn_mower_spawner.gd" id="21_opg7a"]
 [ext_resource type="PackedScene" uid="uid://bprjs7k2ks5tf" path="res://plants/lawnmower.tscn" id="22_x00yy"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_8ri8s"]

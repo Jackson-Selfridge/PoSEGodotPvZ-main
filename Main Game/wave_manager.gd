@@ -33,6 +33,7 @@ func _ready()->void:
 	await get_tree().create_timer(initial_spawn_delay).timeout
 	$SpawnTimer.start()
 	start_next_wave()
+	Sfx.play("zombies", 0.1)
 
 
 func start_next_wave():
@@ -41,7 +42,7 @@ func start_next_wave():
 	wave_number += 1
 	zombies_to_spawn = initial_zombies + (wave_number - 1) * 2
 	spawning = true
-
+	Sfx.play("wave", 0.1)
 	print("Starting wave ", wave_number)
 	print("Zombies in this wave: ", zombies_to_spawn)
 

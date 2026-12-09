@@ -41,4 +41,5 @@ func _hit() -> void:
 			_target.take_damage(damage)
 		if slow_multiplier < 1.0 and _target.has_method("apply_slow"):
 			_target.apply_slow(slow_multiplier, slow_duration)
+	Sfx.play("hit", 0.1)
 	queue_free()

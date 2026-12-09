@@ -20,6 +20,7 @@ func _ready() -> void:
 func setup(_cell:Vector2i,_lawn:Lawn)->void:
 	is_placed=true
 	add_to_group("plants")
+	Sfx.play("place", 0.1)
 	sun_timer.start(first_sun_delay)
 
 func _on_sun_timer_timeout() -> void:
@@ -47,7 +48,7 @@ func take_damage(amount:float)->void:
 	if current_health<=0:
 		die()
 func die()-> void:
-	print("Sunflower has been destroyed")
 	is_placed=false
+	Sfx.play("gulp", 0.1)
 	sun_timer.stop()
 	queue_free()

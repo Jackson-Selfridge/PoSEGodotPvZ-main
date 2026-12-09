@@ -27,4 +27,5 @@ func _on_area_entered(area: Area2D)->void:
 	if not _running:
 		_running=true
 		set_physics_process(true)
+		Sfx.play("lawnmower")
 	zombie.take_damage(KILL_DAMAGE)
