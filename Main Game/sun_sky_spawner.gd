@@ -3,7 +3,7 @@ extends Node
 @export var sun_scene: PackedScene
 @export var lawn: Lawn            # drag your lawn node into this slot in the Inspector
 @export var enabled := true       # turn off for night levels
-@export var first_delay := 5.0
+@export var first_delay := 8.0
 @export var min_interval := 8.0
 @export var max_interval := 12.0
 @export var spawn_height := 250.0 # how far above the landing spot the sun appears

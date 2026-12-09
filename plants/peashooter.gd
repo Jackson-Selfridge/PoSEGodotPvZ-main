@@ -1,7 +1,7 @@
 extends Node2D
 
 @export var pea_scene: PackedScene
-@export var shoot_interval := 1.5
+@export var shoot_interval := 2.2
 @export var max_health: float=100.00
 var current_health:float
 var is_placed:bool=false
