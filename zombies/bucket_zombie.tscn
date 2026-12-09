@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://cdn6somojx7f3" path="res://zombies/zombie.gd" id="1_2kh4n"]
 [ext_resource type="Texture2D" uid="uid://c3r46d3loyi7i" path="res://Art and Stuff/bucketzombie.png" id="2_2kh4n"]
+[ext_resource type="Texture2D" uid="uid://c680nwbadjvo8" path="res://Art and Stuff/basiczombie.png" id="2_lri81"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_uj04i"]
 size = Vector2(64, 131)
@@ -16,11 +17,12 @@ size = Vector2(50, 60)
 collision_layer = 2
 script = ExtResource("1_2kh4n")
 max_health = 250.0
-health_multiplier = 2.0
+health_multiplier = 5.0
+broken_armor_texture = ExtResource("2_lri81")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1886647977]
 position = Vector2(-9.536743e-07, -1)
-scale = Vector2(0.45416668, 0.38958332)
+scale = Vector2(0.5, 0.43)
 texture = ExtResource("2_2kh4n")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=703540595]
