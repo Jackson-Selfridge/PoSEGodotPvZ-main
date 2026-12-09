@@ -19,7 +19,8 @@ max_health = 250.0
 health_multiplier = 2.0
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1886647977]
-scale = Vector2(0.5, 0.5)
+position = Vector2(-9.536743e-07, -1)
+scale = Vector2(0.45416668, 0.38958332)
 texture = ExtResource("2_2kh4n")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=703540595]

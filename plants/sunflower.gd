@@ -1,5 +1,7 @@
 extends Node2D
 
+signal died
+
 @export var sun_scene: PackedScene
 @export var sun_interval := 7.0
 @export var first_sun_delay := 1.0   # the first sun comes out a bit early, like in PvZ
@@ -51,4 +53,5 @@ func die()-> void:
 	is_placed=false
 	Sfx.play("gulp", 0.1)
 	sun_timer.stop()
+	died.emit()
 	queue_free()
