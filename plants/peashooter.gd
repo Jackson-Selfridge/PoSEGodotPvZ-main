@@ -1,10 +1,13 @@
 extends Node2D
 
+signal died
+
 @export var pea_scene: PackedScene
 @export var shoot_interval := 2.2
 @export var max_health: float=100.00
 var current_health:float
 var is_placed:bool=false
+var _dead:=false
 
 @onready var sight: Area2D = $SightArea
 @onready var shoot_timer: Timer = $ShootTimer
@@ -59,5 +62,7 @@ func take_damage(amount:float)-> void:
 		die()
 
 func die() -> void:
+	_dead = true
 	Sfx.play("gulp", 0.1)
+	died.emit()
 	queue_free()
