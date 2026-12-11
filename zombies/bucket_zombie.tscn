@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://cdn6somojx7f3" path="res://zombies/zombie.gd" id="1_2kh4n"]
 [ext_resource type="Texture2D" uid="uid://c3r46d3loyi7i" path="res://Art and Stuff/bucketzombie.png" id="2_2kh4n"]
 [ext_resource type="Texture2D" uid="uid://c680nwbadjvo8" path="res://Art and Stuff/basiczombie.png" id="2_lri81"]
+[ext_resource type="Texture2D" uid="uid://lfpt4rjkchn3" path="res://Art and Stuff/deadzombie.png" id="3_euscq"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_uj04i"]
 size = Vector2(64, 131)
@@ -19,6 +20,7 @@ script = ExtResource("1_2kh4n")
 max_health = 250.0
 health_multiplier = 5.0
 broken_armor_texture = ExtResource("2_lri81")
+dead_zombie_texture = ExtResource("3_euscq")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1886647977]
 position = Vector2(-9.536743e-07, -1)

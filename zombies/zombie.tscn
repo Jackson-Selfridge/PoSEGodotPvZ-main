@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://bqy053pe8sgrn"]
 
 [ext_resource type="Script" uid="uid://cdn6somojx7f3" path="res://zombies/zombie.gd" id="1_hj6kr"]
+[ext_resource type="Texture2D" uid="uid://lfpt4rjkchn3" path="res://Art and Stuff/deadzombie.png" id="2_5ovp4"]
 [ext_resource type="Texture2D" uid="uid://c680nwbadjvo8" path="res://Art and Stuff/basiczombie.png" id="2_hj6kr"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_uj04i"]
@@ -16,6 +17,7 @@ size = Vector2(50, 60)
 position = Vector2(0, -34)
 collision_layer = 2
 script = ExtResource("1_hj6kr")
+dead_zombie_texture = ExtResource("2_5ovp4")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1886647977]
 position = Vector2(-4, -13.000001)

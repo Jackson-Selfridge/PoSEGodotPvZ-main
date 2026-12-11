@@ -7,8 +7,10 @@ signal died
 @export var attack_damage:float=25.0
 @export var health_multiplier:float=1.0
 @export var broken_armor_texture: Texture2D 
+@export var dead_zombie_texture: Texture2D
 
 var armor_broken := false
+var dead_zombie := false
 
 var current_health: float
 var is_dead: bool = false
@@ -67,12 +69,19 @@ func take_damage(amount: float):
 		_break_armor()
 
 	if current_health <= 0:
+		_dead_sprite()
+		var fall := create_tween()
+		fall.tween_property(self, "rotation_degrees", -90.0, 0.4) \
+			.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
 		die()
 
 func _break_armor() -> void:
 	armor_broken = true
 	$Sprite2D.texture = broken_armor_texture
-	Sfx.play("armor_break", 0.1)
+	
+func _dead_sprite() -> void:
+	dead_zombie = true
+	$Sprite2D.texture = dead_zombie_texture
 
 func die():
 	if is_dead:
@@ -80,6 +89,7 @@ func die():
 
 	is_dead = true
 	died.emit()
+	await get_tree().create_timer(2.0).timeout
 	queue_free()
 
 
