@@ -34,13 +34,19 @@ func _ready():
 
 func _physics_process(_delta):
 	if is_dead or game_over:
-		velocity= Vector2.ZERO
+		velocity = Vector2.ZERO
 		return
-			
+
+	# No valid target? Look at everything currently touching the attack area
+	if not is_instance_valid(current_target):
+		current_target = _find_target()
+		if current_target != null and $AttackTimer.is_stopped():
+			$AttackTimer.start()
+
 	if is_instance_valid(current_target):
-		velocity =Vector2.ZERO
+		velocity = Vector2.ZERO
 	else:
-		velocity=Vector2.LEFT*move_speed
+		velocity = Vector2.LEFT * move_speed
 
 	move_and_slide()
 	
@@ -135,3 +141,15 @@ func _on_attack_timer_timeout():
 	else:
 		$AttackTimer.stop()
 		
+func _find_target() -> Node:
+	var best: Node2D = null
+	var best_dist := INF
+	for area in $AttackArea.get_overlapping_areas():
+		var plant := area.get_parent() as Node2D
+		if plant == null or not plant.is_in_group("plants"):
+			continue
+		var dist := global_position.distance_to(plant.global_position)
+		if dist < best_dist:
+			best_dist = dist
+			best = plant
+	return best

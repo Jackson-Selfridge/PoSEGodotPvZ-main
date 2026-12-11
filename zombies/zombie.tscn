@@ -8,7 +8,7 @@
 size = Vector2(64, 131)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_p5viw"]
-size = Vector2(30, 60)
+size = Vector2(95, 97)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_jc63w"]
 size = Vector2(50, 60)
@@ -32,7 +32,7 @@ shape = SubResource("RectangleShape2D_uj04i")
 collision_layer = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="AttackArea" unique_id=664408110]
-position = Vector2(-35, 0)
+position = Vector2(-2.5, 1.5)
 shape = SubResource("RectangleShape2D_p5viw")
 
 [node name="AttackTimer" type="Timer" parent="." unique_id=198991000]
