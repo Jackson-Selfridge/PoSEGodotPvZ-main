@@ -68,7 +68,8 @@ func _shoot(target: Node2D) -> void:
 	if projectile_scene==null:
 		push_error("Icebergpult: Projectile scene has not been assigned.")
 		return
-		
+	
+	Sfx.play("shoot", 0.1)
 	var shot: LobbedProjectile = projectile_scene.instantiate()
 	
 	get_parent().add_child(shot)

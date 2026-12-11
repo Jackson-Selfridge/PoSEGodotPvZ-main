@@ -30,6 +30,7 @@ func _on_sun_timer_timeout() -> void:
 		return
 	
 	_produce_sun()
+	Sfx.play("shoot", 0.1)
 	sun_timer.start(sun_interval)
 
 func _produce_sun() -> void:

@@ -45,6 +45,7 @@ func _on_shoot_timer_timeout() -> void:
 
 func _shoot() -> void:
 	var pea := pea_scene.instantiate()
+	Sfx.play("shoot", 0.1)
 	# Add to the level, not the plant, so peas keep flying if the plant dies
 	get_parent().add_child(pea)
 	pea.global_position = muzzle.global_position
