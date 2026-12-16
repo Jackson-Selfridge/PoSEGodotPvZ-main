@@ -3,7 +3,7 @@ extends Node2D
 signal died
 
 @export var projectile_scene: PackedScene
-@export var shoot_interval := 4  # peashooter is 1.5; real PvZ cabbage-pult is ~3.0
+@export var shoot_interval := 4
 @export var max_health:float=100.0
 
 var current_health:float
@@ -22,7 +22,6 @@ func _ready() -> void:
 	shoot_timer.stop()
 	sight.monitoring=false
 
-# Same setup as the peashooter: builds the lane-wide sight box
 func setup(cell: Vector2i, lawn: Lawn) -> void:
 	var tile_size := Vector2(lawn.tile_set.tile_size)
 	var width := (lawn.COLS - cell.x) * tile_size.x
@@ -48,7 +47,6 @@ func _on_shoot_timer_timeout() -> void:
 	if target:
 		_shoot(target)
 
-# Picks the zombie closest to the plant in its lane
 func _get_target() -> Node2D:
 	var best: Node2D = null
 	var best_dist := INF

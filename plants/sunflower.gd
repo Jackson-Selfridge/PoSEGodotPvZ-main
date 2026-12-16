@@ -4,7 +4,7 @@ signal died
 
 @export var sun_scene: PackedScene
 @export var sun_interval := 12.0
-@export var first_sun_delay := 3.0   # the first sun comes out a bit early, like in PvZ
+@export var first_sun_delay := 3.0  
 @export var max_health:float=100.0
 
 var current_health:float
@@ -35,11 +35,9 @@ func _on_sun_timer_timeout() -> void:
 
 func _produce_sun() -> void:
 	var sun: Sun = sun_scene.instantiate()
-	# Add to the level, not the plant, so the sun stays if the plant gets eaten
 	get_parent().add_child(sun)
 	sun.global_position = spawn_point.global_position
 	
-	# Land somewhere near the flower, slightly left or right and a bit below it
 	var offset := Vector2(randf_range(-30.0, 30.0), randf_range(20.0, 40.0))
 	sun.launch(global_position + offset)
 func take_damage(amount:float)->void:

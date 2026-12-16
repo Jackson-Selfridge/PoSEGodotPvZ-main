@@ -21,18 +21,16 @@ func _ready() -> void:
 	shoot_timer.stop()
 	sight.monitoring=false
 
-# Call this right after instancing, with the cell it was planted in.
 func setup(cell: Vector2i, lawn: Lawn) -> void:
 	var tile_size := Vector2(lawn.tile_set.tile_size)
 	var width := (lawn.COLS - cell.x) * tile_size.x
 	
-	# New shape per instance, otherwise all peashooters would share one resource
+	
 	var shape := RectangleShape2D.new()
-	shape.size = Vector2(width, tile_size.y * 0.8)  # a bit shorter than the lane
+	shape.size = Vector2(width, tile_size.y * 0.8) 
 	
 	var col_shape: CollisionShape2D = $SightArea/SightBox
 	col_shape.shape = shape
-	# Plant origin is the tile center, so shift the box to start at this tile's left edge
 	col_shape.position = Vector2(width / 2.0 - tile_size.x / 2.0, 0)
 	is_placed=true
 	Sfx.play("place", 0.1)
@@ -49,7 +47,6 @@ func _on_shoot_timer_timeout() -> void:
 func _shoot() -> void:
 	var pea := pea_scene.instantiate()
 	Sfx.play("shoot", 0.1)
-	# Add to the level, not the plant, so peas keep flying if the plant dies
 	get_parent().add_child(pea)
 	pea.global_position = muzzle.global_position
 	

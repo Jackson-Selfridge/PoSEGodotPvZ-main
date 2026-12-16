@@ -8,7 +8,7 @@ signal died
 @export var health_multiplier:float=1.0
 @export var broken_armor_texture: Texture2D 
 @export var dead_zombie_texture: Texture2D
-@export var enrages_at_base_health := false   # tick this ONLY on the newspaper zombie scene
+@export var enrages_at_base_health := false
 @export var rage_speed_multiplier := 2.0
 @export var rage_color := Color(1.0, 0.45, 0.45)
 
@@ -44,7 +44,6 @@ func _physics_process(_delta):
 		velocity = Vector2.ZERO
 		return
 
-	# No valid target? Look at everything currently touching the attack area
 	if not is_instance_valid(current_target):
 		current_target = _find_target()
 		if current_target != null and $AttackTimer.is_stopped():
@@ -75,7 +74,7 @@ func _on_slow_timer_timeout() -> void:
 func _enrage() -> void:
 	enraged = true
 	original_move_speed *= rage_speed_multiplier
-	move_speed = original_move_speed * slow_multiplier   # keeps an active slow applied on top
+	move_speed = original_move_speed * slow_multiplier 
 	_base_color = rage_color
 	if slow_timer.is_stopped():
 		modulate = _base_color

@@ -12,7 +12,6 @@ func _ready() -> void:
 	_player.bus = "Music" if AudioServer.get_bus_index("Music") != -1 else "Master"
 	add_child(_player)
 
-# Starts a track with a short crossfade. Does nothing if it's already playing.
 func play_track(track_name: String, fade_time := 1.0) -> void:
 	if track_name == _current_track and _player.playing:
 		return
@@ -47,7 +46,7 @@ func _load_stream(track_name: String) -> AudioStream:
 		var path := "%s%s.%s" % [MUSIC_DIR, track_name, ext]
 		if ResourceLoader.exists(path):
 			var stream: AudioStream = load(path)
-			if "loop" in stream:      # backup in case the import checkbox was missed
+			if "loop" in stream:  
 				stream.loop = true
 			return stream
 	push_warning("Music: couldn't find track '%s'" % track_name)

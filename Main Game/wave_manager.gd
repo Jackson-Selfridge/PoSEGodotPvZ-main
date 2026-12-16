@@ -32,7 +32,6 @@ func _ready()->void:
 	$SpawnTimer.wait_time = initial_spawn_interval
 	$SpawnTimer.one_shot = false
 	update_zombie_label()
-	#Wait before spawning the first zombie
 	await get_tree().create_timer(initial_spawn_delay).timeout
 	$SpawnTimer.start()
 	start_next_wave()
@@ -65,7 +64,6 @@ func spawn_zombie():
 
 	var zombie
 	
-	#Decide which type of zombie to spawn:
 	var cone_chance=0.10
 	var bucket_chance=0.0
 	var newspaper_chance=0.0
@@ -95,11 +93,8 @@ func spawn_zombie():
 		zombie=cone_zombie_scene.instantiate()
 	else:
 		zombie= zombie_scene.instantiate()
-	#Select a randon lane
 	var random_lane= randi_range(0, lane_positions.size() - 1)
 	zombie.position =Vector2(spawn_x, lane_positions[random_lane])
-	
-	#Increase health and speed in each wave
 	zombie.max_health = (initial_zombie_health + (wave_number - 1) * 25)*zombie.health_multiplier
 	zombie.move_speed=30.0+(wave_number-1)*5.0
 

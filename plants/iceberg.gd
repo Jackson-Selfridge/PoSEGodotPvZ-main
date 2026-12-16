@@ -2,11 +2,11 @@ class_name LobbedProjectile
 extends Node2D
 
 @export var damage := 40
-@export var speed := 350.0       # horizontal px/sec, sets flight time from distance
+@export var speed := 350.0 
 @export var arc_height := 80.0
-@export var spin_speed := 8.0    # radians/sec, set to 0 if you don't want spin
-@export var slow_multiplier :=0.5   # 1.0 = no slow, 0.5 = half speed, 0.75 = 25% slower
-@export var slow_duration := 5.0     # seconds
+@export var spin_speed := 8.0   
+@export var slow_multiplier :=0.5 
+@export var slow_duration := 5.0 
 
 var _start: Vector2
 var _end: Vector2
@@ -21,14 +21,13 @@ func launch(target: Node2D) -> void:
 	_duration = maxf(_start.distance_to(_end) / speed, 0.25)
 
 func _process(delta: float) -> void:
-	# Keep tracking the target while it's alive so walking zombies don't dodge it
 	if is_instance_valid(_target):
 		_end = _target.global_position
 	
 	_elapsed += delta
 	var t := minf(_elapsed / _duration, 1.0)
 	var pos := _start.lerp(_end, t)
-	pos.y -= arc_height * 4.0 * t * (1.0 - t)   # parabola, peaks mid-flight
+	pos.y -= arc_height * 4.0 * t * (1.0 - t)  
 	global_position = pos
 	rotation += spin_speed * delta
 	

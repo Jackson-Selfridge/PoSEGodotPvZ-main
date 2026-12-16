@@ -13,7 +13,6 @@ var _dead := false
 func _ready() -> void:
 	health = max_health
 
-# The planting code already calls this, so it just starts doing something useful
 func setup(plant_cell: Vector2i, plant_lawn: Lawn) -> void:
 	cell = plant_cell
 	lawn = plant_lawn
@@ -30,7 +29,6 @@ func take_damage(amount: int) -> void:
 	if health <= 0:
 		_die()
 
-# Subclasses override this for things like cracked sprites
 func _on_damaged() -> void:
 	pass
 

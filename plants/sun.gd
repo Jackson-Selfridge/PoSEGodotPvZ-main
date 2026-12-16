@@ -4,14 +4,13 @@ extends Area2D
 signal collected(value: int)
 
 @export var value := 25
-@export var lifetime := 8.0   # seconds it sits on the ground before fading
+@export var lifetime := 8.0 
 
 var _collected := false
 
 func _ready() -> void:
 	input_event.connect(_on_input_event)
 
-# Sunflower style: pops out in a little arc
 func launch(landing_pos: Vector2) -> void:
 	var peak_y := minf(global_position.y, landing_pos.y) - 40.0
 	
@@ -25,7 +24,6 @@ func launch(landing_pos: Vector2) -> void:
 		.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
 	tween_y.tween_callback(_start_expiry)
 
-# Sky style: falls straight down at a constant speed
 func fall_to(landing_pos: Vector2, fall_speed := 60.0) -> void:
 	var duration := absf(landing_pos.y - global_position.y) / fall_speed
 	var tween := create_tween()
