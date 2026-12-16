@@ -19,6 +19,7 @@ config/icon="res://Art and Stuff/icon.svg"
 
 SunBank="*uid://du8awhljh77hr"
 Sfx="*uid://p7uj5dyy8bk3"
+Music="*uid://u278ld0tkhnm"
 
 [display]
 

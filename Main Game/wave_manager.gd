@@ -27,6 +27,7 @@ var game_over: bool = false
 @onready var zombie_label:Label=get_node("../UI/UIContainer/ZombieLabel")
 
 func _ready()->void:
+	Music.play_track("game_music")
 	wave_started.connect(_on_wave_started)
 	$SpawnTimer.wait_time = initial_spawn_interval
 	$SpawnTimer.one_shot = false
@@ -142,6 +143,7 @@ func complete_wave():
 	
 func stop_game():
 	if game_over:
+		Music.stop_music(2.0)
 		return
 
 	game_over = true

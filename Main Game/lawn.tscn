@@ -1,0 +1,53 @@
+[gd_scene format=4 uid="uid://c7xhy0klnptf1"]
+
+[ext_resource type="Texture2D" uid="uid://dnfmyo3r8mv0d" path="res://Art and Stuff/sky.png" id="1_t05ak"]
+[ext_resource type="Texture2D" uid="uid://c01670571vg1n" path="res://Art and Stuff/Lgrass.webp" id="2_27hs0"]
+[ext_resource type="Texture2D" uid="uid://dhreq80hgh250" path="res://Art and Stuff/Dgrass.jpeg" id="3_3v36k"]
+[ext_resource type="Texture2D" uid="uid://df08eromgidm1" path="res://Art and Stuff/sidewalk.png" id="4_iyyqe"]
+[ext_resource type="Texture2D" uid="uid://debl2ek52011a" path="res://Art and Stuff/fence.png" id="5_bife1"]
+[ext_resource type="Script" uid="uid://d2vjvwq063hop" path="res://Main Game/lawn.gd" id="6_t3khi"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_8ri8s"]
+texture = ExtResource("1_t05ak")
+texture_region_size = Vector2i(128, 128)
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_eb883"]
+texture = ExtResource("2_27hs0")
+texture_region_size = Vector2i(128, 128)
+0:0/0 = 0
+1:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_l52a5"]
+texture = ExtResource("3_3v36k")
+texture_region_size = Vector2i(128, 128)
+0:0/0 = 0
+1:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_sppun"]
+texture = ExtResource("4_iyyqe")
+texture_region_size = Vector2i(128, 128)
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_p5vt1"]
+texture = ExtResource("5_bife1")
+texture_region_size = Vector2i(128, 128)
+0:0/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_g36yv"]
+tile_size = Vector2i(128, 128)
+terrain_set_0/mode = 0
+sources/1 = SubResource("TileSetAtlasSource_eb883")
+sources/2 = SubResource("TileSetAtlasSource_l52a5")
+sources/3 = SubResource("TileSetAtlasSource_sppun")
+sources/0 = SubResource("TileSetAtlasSource_8ri8s")
+sources/4 = SubResource("TileSetAtlasSource_p5vt1")
+
+[node name="Lawn" type="TileMapLayer" unique_id=189682982]
+tile_map_data = PackedByteArray("AAAAAAAAAQAAAAEAAAAAAAEAAgAAAAEAAAABAAAAAgAAAAEAAAABAAEAAQAAAAEAAAACAAAAAQAAAAEAAAADAAAAAgAAAAEAAAAEAAAAAQAAAAEAAAAFAAAAAgAAAAEAAAAGAAAAAQAAAAEAAAAHAAAAAgAAAAEAAAAIAAAAAQAAAAEAAAAIAAEAAgAAAAEAAAAHAAEAAQAAAAEAAAAGAAEAAgAAAAEAAAAFAAEAAQAAAAEAAAAEAAEAAgAAAAEAAAADAAEAAQAAAAEAAAACAAEAAgAAAAEAAAAAAAIAAQAAAAEAAAABAAIAAgAAAAEAAAACAAIAAQAAAAEAAAADAAIAAgAAAAEAAAAEAAIAAQAAAAEAAAAFAAIAAgAAAAEAAAAGAAIAAQAAAAEAAAAHAAIAAgAAAAEAAAAIAAIAAQAAAAEAAAAIAAMAAgAAAAEAAAAHAAMAAQAAAAEAAAAGAAMAAgAAAAEAAAAFAAMAAQAAAAEAAAAEAAMAAgAAAAEAAAADAAMAAQAAAAEAAAACAAMAAgAAAAEAAAABAAMAAQAAAAEAAAAAAAMAAgAAAAEAAAAAAAQAAQAAAAEAAAABAAQAAgAAAAEAAAACAAQAAQAAAAEAAAADAAQAAgAAAAEAAAAEAAQAAQAAAAEAAAAFAAQAAgAAAAEAAAAGAAQAAQAAAAEAAAAHAAQAAgAAAAEAAAAIAAQAAQAAAAEAAAAIAAUAAwAAAAAAAAAHAAUAAwAAAAAAAAAGAAUAAwAAAAAAAAAFAAUAAwAAAAAAAAAEAAUAAwAAAAAAAAADAAUAAwAAAAAAAAACAAUAAwAAAAAAAAABAAUAAwAAAAAAAAAAAAUAAwAAAAAAAAD//wUAAwAAAAAAAAD//wMAAwAAAAAAAAD//wIAAwAAAAAAAAD//wEAAwAAAAAAAAD//wAAAwAAAAAAAAAJAAUAAwAAAAAAAAAJAP7/AAAAAAAAAAAJAP//BAAAAAAAAAAIAP//BAAAAAAAAAAIAP7/AAAAAAAAAAAHAP7/AAAAAAAAAAAHAP//BAAAAAAAAAAGAP//BAAAAAAAAAAGAP7/AAAAAAAAAAAFAP7/AAAAAAAAAAAFAP//BAAAAAAAAAAEAP7/AAAAAAAAAAAEAP//BAAAAAAAAAADAP//BAAAAAAAAAADAP7/AAAAAAAAAAACAP//BAAAAAAAAAACAP7/AAAAAAAAAAABAP7/AAAAAAAAAAABAP//BAAAAAAAAAAAAP//BAAAAAAAAAAAAP7/AAAAAAAAAAD///7/AAAAAAAAAAD/////BAAAAAAAAAD+//7/AAAAAAAAAAD+////AAAAAAAAAAD//wQAAwAAAAAAAAA=")
+tile_set = SubResource("TileSet_g36yv")
+script = ExtResource("6_t3khi")
