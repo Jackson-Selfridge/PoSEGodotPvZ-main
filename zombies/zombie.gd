@@ -8,6 +8,13 @@ signal died
 @export var health_multiplier:float=1.0
 @export var broken_armor_texture: Texture2D 
 @export var dead_zombie_texture: Texture2D
+@export var enrages_at_base_health := false   # tick this ONLY on the newspaper zombie scene
+@export var rage_speed_multiplier := 2.0
+@export var rage_color := Color(1.0, 0.45, 0.45)
+
+var enraged := false
+var slow_multiplier := 1.0
+var _base_color := Color.WHITE
 
 var armor_broken := false
 var dead_zombie := false
@@ -50,21 +57,30 @@ func _physics_process(_delta):
 
 	move_and_slide()
 	
-func apply_slow(multiplier: float, duration: float)->void:
+func apply_slow(multiplier: float, duration: float) -> void:
 	if is_dead:
 		return
 
-	move_speed=original_move_speed * multiplier
-	modulate = Color(0.55, 0.75, 1.0)
+	slow_multiplier = multiplier
+	move_speed = original_move_speed * slow_multiplier
+	modulate = Color(0.55, 0.75, 1.0)   # blue while slowed
 	slow_timer.start(duration)
 	Sfx.play("slow", 0.1)
-	print("Zombie slowed down!New speed: ", move_speed)
 
-func _on_slow_timer_timeout()->void:
-	modulate = Color.WHITE
-	move_speed=original_move_speed
-	print("Zombie speed restored!")
+func _on_slow_timer_timeout() -> void:
+	slow_multiplier = 1.0
+	move_speed = original_move_speed
+	modulate = _base_color    
 
+func _enrage() -> void:
+	enraged = true
+	original_move_speed *= rage_speed_multiplier
+	move_speed = original_move_speed * slow_multiplier   # keeps an active slow applied on top
+	_base_color = rage_color
+	if slow_timer.is_stopped():
+		modulate = _base_color
+	Sfx.play("angry", 0.1)
+	
 func take_damage(amount: float):
 	if is_dead:
 		return
@@ -73,6 +89,8 @@ func take_damage(amount: float):
 	print("Zombie health: ", current_health)
 	if not armor_broken and broken_armor_texture != null and current_health <= 100:
 		_break_armor()
+	if enrages_at_base_health and not enraged and current_health <= 100:
+		_enrage()
 
 	if current_health <= 0:
 		_dead_sprite()

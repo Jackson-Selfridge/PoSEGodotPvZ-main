@@ -11,6 +11,8 @@ var zombie_scene = preload("res://zombies/zombie.tscn")
 @export var initial_spawn_delay:float=12.0
 @export var cone_zombie_scene:PackedScene
 @export var bucket_zombie_scene:PackedScene 
+@export var newspaper_zombie_scene:PackedScene
+
 
 var spawn_x: float = 1350.0
 var lane_positions = [64.0, 192.0, 320.0, 448.0, 576.0]
@@ -56,7 +58,6 @@ func _on_spawn_timer_timeout():
 	if spawning and zombies_to_spawn > 0:
 		spawn_zombie()
 
-
 func spawn_zombie():
 	if zombies_to_spawn <= 0:
 		return
@@ -64,25 +65,31 @@ func spawn_zombie():
 	var zombie
 	
 	#Decide which type of zombie to spawn:
-	var cone_chance=0.25
+	var cone_chance=0.10
 	var bucket_chance=0.0
+	var newspaper_chance=0.0
 
 	if wave_number>= 2:
 		cone_chance=0.35
-		bucket_chance=0.20
+		bucket_chance=0.10
+		newspaper_chance=0.15
 
 	if wave_number>=5:
 		cone_chance= 0.55
-		bucket_chance=0.35
+		bucket_chance=0.25
+		newspaper_chance=0.35
 
 	if wave_number>=8:
 		cone_chance=0.70
+		newspaper_chance=0.50
 	if wave_number>=10:
 		bucket_chance=0.50
+		newspaper_chance=0.60
 	var random_value=randf()
 	if bucket_zombie_scene!=null and random_value<bucket_chance:
 		zombie=bucket_zombie_scene.instantiate()
-
+	elif newspaper_zombie_scene!=null and randf()<newspaper_chance:
+		zombie=newspaper_zombie_scene.instantiate()
 	elif cone_zombie_scene!=null and randf()<cone_chance:
 		zombie=cone_zombie_scene.instantiate()
 	else:

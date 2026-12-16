@@ -19,6 +19,7 @@
 [ext_resource type="PackedScene" uid="uid://boqcl4nql3u8a" path="res://plants/walnut.tscn" id="10_sppun"]
 [ext_resource type="PackedScene" uid="uid://blx2kygrvf2iy" path="res://state/bush.tscn" id="11_7qdmu"]
 [ext_resource type="Texture2D" uid="uid://c6obyeyu54q2s" path="res://Art and Stuff/icebergpult.png" id="11_ismam"]
+[ext_resource type="PackedScene" uid="uid://ckvdrg4w74c6g" path="res://zombies/newspaper_zombie.tscn" id="11_v8vjd"]
 [ext_resource type="Texture2D" uid="uid://c6eb1bg8ugroi" path="res://Art and Stuff/walnut.png" id="13_nxmfc"]
 [ext_resource type="Script" uid="uid://ck1iqv1sddbpu" path="res://Main Game/sun_sky_spawner.gd" id="17_o6grl"]
 [ext_resource type="PackedScene" uid="uid://x5otwexajhin" path="res://plants/sun.tscn" id="18_euisn"]
@@ -96,6 +97,7 @@ script = ExtResource("6_kmnlm")
 initial_spawn_interval = 5.0
 cone_zombie_scene = ExtResource("9_x00yy")
 bucket_zombie_scene = ExtResource("10_2bxm6")
+newspaper_zombie_scene = ExtResource("11_v8vjd")
 
 [node name="SpawnTimer" type="Timer" parent="WaveManager" unique_id=1858743052]
 wait_time = 3.0
