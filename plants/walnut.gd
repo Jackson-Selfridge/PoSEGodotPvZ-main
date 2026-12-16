@@ -3,7 +3,7 @@ extends Node2D
 
 signal died
 
-@export var max_health := 300
+@export var max_health := 600
 
 var health: int
 var cell: Vector2i

@@ -8,19 +8,19 @@ extends Node2D
 
 const PEASHOOTER_COST:=100
 const SUNFLOWER_COST:=50
-const PEASHOOTER_COOLDOWN:=2.0
-const SUNFLOWER_COOLDOWN:=2.0
+const PEASHOOTER_COOLDOWN:=5.0
+const SUNFLOWER_COOLDOWN:=3.0
 const ICEBERGPULT_COST:=175
-const ICEBERGPULT_COOLDOWN:=3.0
+const ICEBERGPULT_COOLDOWN:=10.0
 const WALNUT_COST:=50
-const WALNUT_COOLDOWN:=2.0
+const WALNUT_COOLDOWN:=15.0
 
-var peashooter_cooldown_timer: float=0.0
-var sunflower_cooldown_timer: float=0.0
-var icebergpult_cooldown_timer:float=0.0
+var peashooter_cooldown_timer: float=5.0
+var sunflower_cooldown_timer: float=3.0
+var icebergpult_cooldown_timer:float=10.0
 var selected_plant_cost: int=0
 var selected_plant_type:String=""
-var walnut_cooldown_timer:float=0.0
+var walnut_cooldown_timer:float=15.0
 
 @onready var peashooter_button: Button=get_node("../UI/UIContainer/PlantPanel/HBoxContainer/PeashooterButton")
 @onready var sunflower_button: Button = get_node("../UI/UIContainer/PlantPanel/HBoxContainer/SunflowerButton")
